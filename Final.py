@@ -172,6 +172,23 @@ def fim_meh():
     printBonito("FIM MEH")
     exit()
 
+def fim_cursed():
+    printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
+    printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
+    printBonito("Sentes cossegas?? \n")
+    choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
+    if choicec in {"sim", "s"}:
+        printBonito("Sentirás cócegas por 100 anos...")
+        printBonito("FIM MAU")
+        exit()
+    elif choicec in {"não", "nao", "n"}:
+        printBonito("Agora terás de fazer o VAI E VEM eternamente")
+        printBonito("FIM CURSED")
+        exit()
+    else:
+        printBonito("Resposta inválida. Responde SIM ou NÃO.")
+        cenario_gruta(player)
+
 #RUINAS
 def cenario_ruinas(player):
 
@@ -322,8 +339,7 @@ def cenario_gruta(player):
                 if resposta == "1":
                     printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
                     printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
-                    printBonito("Um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-                    exit()
+                    fim_bom()
                 else:
                     printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
                     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
@@ -378,9 +394,8 @@ def cenario_gruta(player):
 
             if resposta == "1":
                 printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-                printBonito("Algo agradece o teu esforço e leva-te a pela floresta até...\n")
-                printBonito("Um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-                exit()
+                printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
+                fim_bom()
             else:
                 printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
                 cenario_gruta(player)
@@ -500,7 +515,6 @@ def enigmasTotilBacano(player):
 
     printBonito("Conseguiste! 3 enigmas totalmente corretos! Sem enganos nenhuns!")
     printBonito("Agora, com a total confiança e admiração pela tua sabedoria, os espíritos decidem guiar-te pelo caminho nebuloso...")
-    printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-    exit()
+    fim_bom()
 
 cenario_floresta(player)
