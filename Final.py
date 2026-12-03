@@ -163,17 +163,14 @@ def cenario_floresta(player):
             cenario_floresta(player)
 
 #Fins
-def fim_bom_1():
-    printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-    exit()   
-def fim_bom_2():
+def fim_bom():
     printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-    exit()
+    exit()   
+
 def fim_meh():
     printBonito("Algo fica irritado, manda te de volta para a floresta e perdes-te!")
     printBonito("FIM MEH")
     exit()
-
 
 #RUINAS
 def cenario_ruinas(player):
@@ -191,19 +188,19 @@ def cenario_ruinas(player):
             match choicer:
                 case "1" | "sentar-se":
                     printBonito("Sentaste-te a ouvir os sons da floresta...\nPassado um tempo, sentes uma presença agradável e relaxante. Sentes que algo te empurra para algum lugar, por isso andas.\n")
-                    fim_bom_1()   
+                    fim_bom()   
 
                 case "2" | "deixar-se levar":
                     printBonito("Deixaste-te levar pelo... \nSOM DA MÚSICA! \nO que ouves?")
                     printBonito("1 - Poker Face: Lady Gaga, 2 - Believer: Imagine Dragons, 3 - Sweden: C418 ")
                     choicem = inputBonito("Escolha uma música\n>  ").strip().lower()
                     match choicem:
-
+                        
                         case "1" | "poker face":
                             if player.attributes.destreza >= 7:
                                 printBonito("Escolheste Poker Face! \nComeças a dançar e rápidamente percebes que estás a divar!")
                                 printBonito("Os espíritos agradecem a tua performance e ajudam-te a atravessar a floresta.")
-                                fim_bom_2()
+                                fim_bom()
                             else:
                                 printBonito("Escolheste Poker Face! \nComeças a dançar e rápidamente percebes que não sabes o que estás a fazer!")
                                 fim_meh()
@@ -226,8 +223,7 @@ def cenario_ruinas(player):
 
                         case "3" | "sweden":
                             printBonito("Escolheste Sweden! \nComeças a ouvir e lembras-te de jogar Minecraft e a sua tranquilidade. \nComeças a deambular pela floresta e...")
-                            printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")        
-                            exit()
+                            fim_bom()
                         case _:
                             printBonito('Opção inválida, tenta novamente.')
                             cenario_ruinas(player)
@@ -235,8 +231,7 @@ def cenario_ruinas(player):
                     printBonito("Decidiste tirar uma selfie...")
                     if player.attributes.carisma >= 7:
                         printBonito("Uma presença carismática! Eles ficam honrados e guiam-te para a floresta.")
-                        printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-                        exit()
+                        fim_bom()
                     else:
                         printBonito("Quem és tu para tirar uma selfie com TAMANHAS entidades???? \nEles oprimem-te e ouves: \nEste é o teu fim... ")
                         printBonito("Sentes cócegas??\n> ")
@@ -281,9 +276,8 @@ def cenario_gruta(player):
 
         if resposta == "1":
             printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-            printBonito("Algo agradece o teu esforço e leva-te a pela floresta até...\n")
-            printBonito("Um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-            exit()
+            printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
+            fim_bom()
         else:
             printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
             printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
@@ -327,7 +321,7 @@ def cenario_gruta(player):
 
                 if resposta == "1":
                     printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-                    printBonito("Algo agradece o teu esforço e leva-te a pela floresta até...\n")
+                    printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
                     printBonito("Um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
                     exit()
                 else:
