@@ -8,6 +8,8 @@ import os
 
 from dataclasses import dataclass, field
 
+# Funções para imprimir texto com efeito de digitação
+
 def printBonito(text="", delay=0.04):
     for char in str(text):
         print(char, end="", flush=True)
@@ -29,6 +31,8 @@ def inputBonito(prompt="", delay=0.04):
         else:
             time.sleep(delay)
     return input()
+
+#Atributos e classes de personagem
 
 @dataclass
 class Attributes:
@@ -97,6 +101,7 @@ class Player:
         setattr(self.attributes, attribute, current_value + amount)
 
 # Funções para alterar atributos do jogador pela tabela/simplificado
+
 def add_attribute(attribute: str, amount: int = 1) -> None:
     player.add_attribute(attribute, amount)
 def subtract_attribute(attribute: str, amount: int = 1) -> None:
@@ -108,7 +113,6 @@ def change_attribute(attribute: str, value: bool) -> None:
 
 def change_atribute(attribute: str, value: bool) -> None:
     change_attribute(attribute, value)
-
 def change_class(player_class: Class) -> None:
     player.change_class(player_class)
                
@@ -139,7 +143,7 @@ printBonito('Acordas num descampado no meio da floresta...')
 
 # Primeira Opção
 def cenario_floresta(player):
-    time.sleep(3)
+    time.sleep(1)
     printBonito('\nEncontras uma placa que aparentemente diz que a floresta divide-se em três caminhos...')
     printBonito('1 - Gruta (da escuridão e soturnidade)')
     printBonito('2 - Sombras (assustadoras e macabras)')
@@ -158,6 +162,19 @@ def cenario_floresta(player):
             printBonito('Opção inválida, tenta novamente.')
             cenario_floresta(player)
 
+#Fins
+def fim_bom_1():
+    printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
+    exit()   
+def fim_bom_2():
+    printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
+    exit()
+def fim_meh():
+    printBonito("Algo fica irritado, manda te de volta para a floresta e perdes-te!")
+    printBonito("FIM MEH")
+    exit()
+
+
 #RUINAS
 def cenario_ruinas(player):
 
@@ -174,8 +191,7 @@ def cenario_ruinas(player):
             match choicer:
                 case "1" | "sentar-se":
                     printBonito("Sentaste-te a ouvir os sons da floresta...\nPassado um tempo, sentes uma presença agradável e relaxante. Sentes que algo te empurra para algum lugar, por isso andas.\n")
-                    printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! Parece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-                    exit()   
+                    fim_bom_1()   
 
                 case "2" | "deixar-se levar":
                     printBonito("Deixaste-te levar pelo... \nSOM DA MÚSICA! \nO que ouves?")
@@ -187,13 +203,10 @@ def cenario_ruinas(player):
                             if player.attributes.destreza >= 7:
                                 printBonito("Escolheste Poker Face! \nComeças a dançar e rápidamente percebes que estás a divar!")
                                 printBonito("Os espíritos agradecem a tua performance e ajudam-te a atravessar a floresta.")
-                                printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-                                exit()
+                                fim_bom_2()
                             else:
                                 printBonito("Escolheste Poker Face! \nComeças a dançar e rápidamente percebes que não sabes o que estás a fazer!")
-                                printBonito("Algo fica irritado, manda te de volta para a floresta e perdes-te!")
-                                printBonito("FIM MEH")
-                                exit()
+                                fim_meh()
 
                         case "2" | "believer":
                             printBonito("Escolheste Believer! \nComeças a ouvir e tentas dançar, mas rapidamente lembras-te das aulas de educação física.\n \nNão és o único com essa lembrança... Algo oprime-te e ouves: \nEste é o teu fim... ")
