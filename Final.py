@@ -173,7 +173,6 @@ def fim_meh():
     exit()
 
 def fim_cursed():
-    printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
     printBonito("Sentes cossegas?? \n")
     choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
@@ -187,7 +186,7 @@ def fim_cursed():
         exit()
     else:
         printBonito("Resposta inválida. Responde SIM ou NÃO.")
-        cenario_gruta(player)
+    #Fazer com que volte atrás, por agora está quebrado
 
 #RUINAS
 def cenario_ruinas(player):
@@ -224,18 +223,9 @@ def cenario_ruinas(player):
 
                         case "2" | "believer":
                             printBonito("Escolheste Believer! \nComeças a ouvir e tentas dançar, mas rapidamente lembras-te das aulas de educação física.\n \nNão és o único com essa lembrança... Algo oprime-te e ouves: \nEste é o teu fim... ")
-                            printBonito("Sentes cossegas?? \n \nESTE É O TEU CASTIGO POR NOS LEMBRARES")
-                            choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
-                            if choicec in {"sim", "s"}:
-                                printBonito("Sentirás cócegas por 100 anos...")
-                                printBonito("FIM MAU")
-                                exit()
-                            elif choicec in {"não", "nao", "n"}:
-                                printBonito("Agora terás de fazer o VAI E VEM eternamente")
-                                printBonito("FIM CURSED")
-                                exit()
-                            else:
-                                printBonito("Resposta inválida.")
+                            fim_cursed()
+
+                        case "3" | "sweden":
                                 cenario_ruinas(player)
 
                         case "3" | "sweden":
@@ -251,19 +241,7 @@ def cenario_ruinas(player):
                         fim_bom()
                     else:
                         printBonito("Quem és tu para tirar uma selfie com TAMANHAS entidades???? \nEles oprimem-te e ouves: \nEste é o teu fim... ")
-                        printBonito("Sentes cócegas??\n> ")
-                        choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
-                        if choicec in {"sim", "s"}:
-                            printBonito("Sentirás cócegas por 100 anos...")
-                            printBonito("FIM MAU")
-                            exit()
-                        elif choicec in {"não", "nao", "n"}:
-                            printBonito("Agora terás de fazer o VAI E VEM eternamente")
-                            printBonito("FIM CURSED")
-                            exit()
-                        else:
-                            printBonito("Resposta inválida.")
-                            cenario_ruinas(player) 
+                        fim_cursed()
 
                 case _:
                     printBonito('Opção inválida, tenta novamente.')
@@ -297,22 +275,7 @@ def cenario_gruta(player):
             fim_bom()
         else:
             printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
-            printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
-            printBonito("Sentes cossegas?? \n")
-
-            choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
-
-            if choicec in {"sim", "s"}:
-                printBonito("Sentirás cócegas por 100 anos...")
-                printBonito("FIM MAU")
-                exit()
-            elif choicec in {"não", "nao", "n"}:
-                printBonito("Agora terás de fazer o VAI E VEM eternamente")
-                printBonito("FIM CURSED")
-                exit()
-            else:
-                printBonito("Resposta inválida. Responde SIM ou NÃO.")
-                cenario_gruta(player)
+            fim_cursed()
 
     elif option_1 == "2":
         printBonito("Ao chegares à Dª Glória, ela pergunta-te se tens o cartão da escola...")
@@ -343,21 +306,7 @@ def cenario_gruta(player):
                 else:
                     printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
                     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
-                    printBonito("Sentes cossegas?? \n \nESTE É O TEU CASTIGO POR FALHARES A TUA ÚNICA OBRIGAÇÃO")
-
-                    choicec = inputBonito("Tens cócegas: SIM ou NÃO? ").strip().lower()
-
-                    if choicec in {"sim", "s"}:
-                        printBonito("Sentirás cócegas por 100 anos...")
-                        printBonito("FIM MAU")
-                        exit()
-                    elif choicec in {"não", "nao", "n"}:
-                        printBonito("Agora terás de fazer o VAI E VEM eternamente")
-                        printBonito("FIM CURSED")
-                        exit()
-                    else:
-                        printBonito("Resposta inválida. Responde SIM ou NÃO.")
-                        cenario_gruta(player)
+                    fim_cursed()
 
             elif acao == "2":
                 if player.attributes.carisma >= 7:
@@ -398,7 +347,7 @@ def cenario_gruta(player):
                 fim_bom()
             else:
                 printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
-                cenario_gruta(player)
+                fim_cursed()
 
         else:
             printBonito("Resposta inválida.")
