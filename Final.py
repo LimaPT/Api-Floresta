@@ -480,7 +480,7 @@ def cenario_sombras(player):
     printBonito("1 - Seguir pelo trilho principal onde a névoa parece mais baixa")
     printBonito("2 - Cortar caminho por entre os arbustos densos e negros")
 
-    opt_1s = inputBonito("O que decides fazer?\n> ")
+    opt_1s = inputBonito("O que decides fazer?\n> ").strip().lower()
 
     if opt_1s == "1":
         printBonito("Segues caminho pela frente...")
@@ -491,8 +491,11 @@ def cenario_sombras(player):
         else:
             printBonito("Sentes que qualquer coisa não está bem mas continuas a andar...\n")
             printBonito("Sentes uma pressão cada vez maior e começas a correr!")
-    else:
+    elif opt_1s == "2":
         printBonito("Depois de andar por algum tempo por entre os arbustos, acabas por voltar ao mesmo sítio...")
+        return cenario_sombras(player)
+    else:
+        printBonito("Opção inválida, tenta novamente.")
         return cenario_sombras(player)
 
     printBonito("Um grupo de luzes coloridas aparece à tua frente e fazem-te parar a corrida\n")
@@ -507,7 +510,7 @@ def enigmasTotilBacano(player):
     printBonito("2 - Impressiona-me...?")
     printBonito("3 - Essa folha é tua ou é impressão minha...?")
 
-    opt_2s = inputBonito("A resposta é...\n> ")
+    opt_2s = inputBonito("A resposta é...\n> ").strip()
 
     if opt_2s == "3":
         printBonito("[CERTO] Os espíritos começam a piscar de felicidade!")
@@ -530,7 +533,7 @@ def enigmasTotilBacano(player):
     printBonito("2 - Nada, uh.. tijolos não costumam falar...")
     printBonito("3 - Sinto que... a nossa relação precisa de uma definição em concreto...")
 
-    opt_3s = inputBonito("A resposta é...\n> ")
+    opt_3s = inputBonito("A resposta é...\n> ").strip()
 
     if opt_3s == "1":
         printBonito("[CERTO] Os espíritos começam a piscar de felicidade!")
@@ -561,7 +564,7 @@ def enigmasTotilBacano(player):
         printBonito("1 - Como assim enterrar sobreviventes?")
         printBonito("2 - ...?")
 
-        opt_sub3s = inputBonito("A resposta é...\n> ")
+        opt_sub3s = inputBonito("A resposta é...\n> ").strip()
 
         if opt_sub3s == "1":
             printBonito("[CORRETO] Os espíritos aplaudem a tua atenção e finalmente sentem-se satisfeitos!")
