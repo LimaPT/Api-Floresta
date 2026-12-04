@@ -118,21 +118,21 @@ def tplebeu ():
     tabela = random.randint(1, 100)
     match tabela:
         case range(1, 4):
-            add_attribute("forca", 1)
+            player.add_attribute("forca", 1)
             printBonito("Ganhas +1 Strength!")
         case range(5, 8):
-            add_attribute("destreza", 1)
+            player.add_attribute("destreza", 1)
             printBonito("Ganhas +1 Dexterity!")
         case range(9, 12):
-            add_attribute("carisma", 1)
+            player.add_attribute("carisma", 1)
             printBonito("Ganhas +1 Charisma!")
         case range(13, 17):
             stat = random.choice(["forca", "destreza", "carisma"])
-            add_attribute(stat, 3)
+            player.add_attribute(stat, 3)
             printBonito(f"Ganhas +3 {stat.capitalize()}!")
         case range(18, 27):
             stat = random.choice(["forca", "destreza", "carisma"])
-            subtract_attribute(stat, 2)
+            player.subtract_attribute(stat, 2)
             printBonito(f"Perdes -2 {stat.capitalize()}!")
         case range(28, 35):
             printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
@@ -152,23 +152,23 @@ def tplebeu ():
                 printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
             printBonito("Foste para ____!")
         case range(46, 55):
-            subtract_attribute("forca", 1)
+            player.subtract_attribute("forca", 1)
             printBonito("Perdes -1 Strength!")
         case range(56, 65):
-            subtract_attribute("carisma", 1)
+            player.subtract_attribute("carisma", 1)
             printBonito("Perdes -1 Charisma!")
         case range(66, 75):
-            subtract_attribute("destreza", 1)
+            player.subtract_attribute("destreza", 1)
             printBonito("Perdes -1 Dexterity!")
         case range(76, 87):
             printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
             cenario_floresta(player)
         case range(88, 93):
-            change_attribute("cartao_escola", True)
+            player.change_attribute("cartao_escola", True)
             printBonito("Ganhas o cartão da escola")
         case range(94, 96):
             class_choice = random.choice([Goliardo, Gatuno, Gadiador])
-            change_class(class_choice)
+            player.change_class(class_choice)
             printBonito(f"Tornas-te {class_choice.name}!")
         case range(97, 100):
             fim_meh()
@@ -178,21 +178,21 @@ def tnormal ():
     tabela = random.randint(1, 100)
     match tabela:
         case range(1, 7):
-            add_attribute("forca", 1)
+            player.add_attribute("forca", 1)
             printBonito("Ganhas +1 Strength!")
         case range(8, 14):
-            add_attribute("destreza", 1)
+            player.add_attribute("destreza", 1)
             printBonito("Ganhas +1 Dexterity!")
         case range(15, 21):
-            add_attribute("carisma", 1)
+            player.add_attribute("carisma", 1)
             printBonito("Ganhas +1 Charisma!")
         case range(22, 28):
             stat = random.choice(["forca", "destreza", "carisma"])
-            add_attribute(stat, 3)
+            player.add_attribute(stat, 3)
             printBonito(f"Ganhas +3 {stat.capitalize()}!")
         case range(29, 34):
             stat = random.choice(["forca", "destreza", "carisma"])
-            subtract_attribute(stat, 2)
+            player.subtract_attribute(stat, 2)
             printBonito(f"Perdes -2 {stat.capitalize()}!")
         case range(35, 40):
             printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
@@ -211,13 +211,13 @@ def tnormal ():
                 cenario_floresta(player)   
                 printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
         case range(49, 54):
-            subtract_attribute("forca", 1)
+            player.subtract_attribute("forca", 1)
             printBonito("Perdes -1 Strength!")
         case range(55, 60):
-            subtract_attribute("carisma", 1)
+            player.subtract_attribute("carisma", 1)
             printBonito("Perdes -1 Charisma!")
         case range(61, 66):
-            subtract_attribute("destreza", 1)
+            player.subtract_attribute("destreza", 1)
             printBonito("Perdes -1 Dexterity!")
         case range(67, 78):
             printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
@@ -227,12 +227,12 @@ def tnormal ():
             printBonito("Ganhas o cartão da escola")
         case range(91, 92):
             class_choice = random.choice([Goliardo, Gatuno, Gadiador])
-            change_class(class_choice)
+            player.change_class(class_choice)
             printBonito(f"Tornas-te {class_choice.name}!")
         case range(93, 98):
             fim_meh()   
         case range(99, 100):
-            change_class(Plebeu)
+            player.change_class(Plebeu)
             printBonito("Tornas-te Plebeu!")
                
 # Início do jogo
@@ -268,8 +268,9 @@ def cenario_floresta(player):
     printBonito('1 - Gruta (da escuridão e soturnidade)')
     printBonito('2 - Sombras (assustadoras e macabras)')
     printBonito('3 - Ruínas (da perdição e do tormento)')
+    printBonito('4 - Olhar à volta...')
 
-    path = inputBonito('Que caminho escolhes?\n> ').strip().lower()
+    path = inputBonito('O que fazes?\n> ').strip().lower()
 
     match path:
         case "1" | "gruta":
@@ -278,6 +279,22 @@ def cenario_floresta(player):
             cenario_sombras(player)
         case "3" | "ruínas" | "ruinas":
             cenario_ruinas(player)
+        case "4" | "olhar":
+            printBonito("Olhas à volta e vês algo estranho... \nUm botão???\nApertas?")
+            choice = inputBonito("Escolhe: SIM ou NÃO? ").strip().lower()
+            if choice in {"sim", "s"}:
+                printBonito("Apertaste o botão e sentes uma sensação estranha... \n\nSentes que algo mudou em ti...")
+                if player.player_class is Plebeu:
+                    tplebeu()
+                else:
+                    tnormal()
+                cenario_floresta(player)
+            elif choice in {"não", "nao", "n"}:
+                printBonito("Decidiste não apertar o botão e continuas a explorar a floresta...")
+                cenario_floresta(player)
+            else:
+                printBonito("Resposta inválida. Responde SIM ou NÃO.")
+                cenario_floresta(player)
         case _:
             printBonito('Opção inválida, tenta novamente.')
             cenario_floresta(player)
