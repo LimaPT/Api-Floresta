@@ -173,7 +173,7 @@ def fim_meh():
     exit()
 
 def fim_cursed():
-    printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
+    printBonito("Sentes várias sensações estranhas e ouves vozes macabras... São os espíritos.\n \n")
     printBonito("Sentes cossegas?? \n")
     choicec = inputBonito("Tens cossegas: SIM ou NÃO? ").strip().lower()
     if choicec in {"sim", "s"}:
@@ -187,6 +187,22 @@ def fim_cursed():
     else:
         printBonito("Resposta inválida. Responde SIM ou NÃO.")
     #Fazer com que volte atrás, por agora está quebrado
+
+#Redox
+def bom_dia():
+    printBonito("BOOOOOOOOOM DIAAAAAAAAAAAAAA!")
+    printBonito("Tens que fazer uma reação ácido-redução com a professora de FQ")
+    printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
+    
+    resposta = inputBonito("\n> ")
+    
+    if resposta == "1":
+        printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
+        printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
+        fim_bom()
+    else:
+        printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
+        fim_cursed()
 
 #RUINAS
 def cenario_ruinas(player):
@@ -263,19 +279,7 @@ def cenario_gruta(player):
     option_1 = inputBonito("O que decides fazer? ").strip().lower()
 
     if option_1 == "1":
-        printBonito("BOOOOOOOOOM DIAAAAAAAAAAAAAA!")
-        printBonito("Tens que fazer uma reação ácido-redução com a professora de FQ")
-        printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
-
-        resposta = inputBonito("\n> ")
-
-        if resposta == "1":
-            printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-            printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
-            fim_bom()
-        else:
-            printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
-            fim_cursed()
+        bom_dia()
 
     elif option_1 == "2":
         printBonito("Ao chegares à Dª Glória, ela pergunta-te se tens o cartão da escola...")
@@ -296,17 +300,7 @@ def cenario_gruta(player):
             ).strip()
 
             if acao == "1":
-                printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
-                resposta = inputBonito("\n> ")
-
-                if resposta == "1":
-                    printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-                    printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
-                    fim_bom()
-                else:
-                    printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
-                    printBonito("Sentes várias sensações estranhas e ouves vozes macabras... \n \nEste é o teu fim... ")
-                    fim_cursed()
+                bom_dia()
 
             elif acao == "2":
                 if player.attributes.carisma >= 7:
@@ -325,29 +319,17 @@ def cenario_gruta(player):
                         cenario_sombras(player)
                     else:
                         printBonito("A tua força física NÃO convenceu a Dª Glória e foste enviado para o BOOOOOMMMMM DIAAAAAA!")
-                        cenario_gruta(player)
+                        bom_dia()
                 else:
                     printBonito("A tua força física NÃO convenceu a Dª Glória e foste enviado para o BOOOOOMMMMM DIAAAAAA!")
-                    cenario_gruta(player)
+                    bom_dia()
 
             else:
                 printBonito("Opção inválida, tenta novamente.")
                 cenario_gruta(player)
 
         elif choiced in {"não", "nao", "n"}:
-            printBonito("BOOOOOOOOOM DIAAAAAAAAAAAAAA!")
-            printBonito("Tens que fazer uma reação ácido-redução com a professora de FQ")
-            printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
-
-            resposta = inputBonito("\n> ")
-
-            if resposta == "1":
-                printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
-                printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
-                fim_bom()
-            else:
-                printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
-                fim_cursed()
+            bom_dia()
 
         else:
             printBonito("Resposta inválida.")
