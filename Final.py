@@ -5,6 +5,7 @@
 import random
 import time
 import os
+import sys
 
 from dataclasses import dataclass, field
 
@@ -70,74 +71,65 @@ class Player:
     location: str = "floresta"
 
     def __post_init__(self) -> None:
-        self.attributes = Attributes (
+        self.attributes = Attributes(
             forca=self.player_class.base_attributes.forca,
             destreza=self.player_class.base_attributes.destreza,
             carisma=self.player_class.base_attributes.carisma,
             cartao_escola=self.player_class.base_attributes.cartao_escola
         )
 
-# Função para alterar a classe do jogador 
     def change_class(self, new_class: Class) -> None:
         self.player_class = new_class
-        self.attributes = Attributes (
+        self.attributes = Attributes(
             forca=new_class.base_attributes.forca,
             destreza=new_class.base_attributes.destreza,
             carisma=new_class.base_attributes.carisma,
             cartao_escola=new_class.base_attributes.cartao_escola
         )
 
-# Funções para alterar atributos do jogador
+    def _change_attribute(self, attribute: str, amount: int) -> None:
+        if attribute not in {"forca", "destreza", "carisma"}:
+            raise ValueError(f"Unknown attribute: {attribute}")
+
+        current_value = getattr(self.attributes, attribute)
+        setattr(self.attributes, attribute, current_value + amount)
+
     def add_attribute(self, attribute: str, amount: int = 1) -> None:
         self._change_attribute(attribute, abs(amount))
 
     def subtract_attribute(self, attribute: str, amount: int = 1) -> None:
         self._change_attribute(attribute, -abs(amount))
 
-    def _change_attribute(self, attribute: str, amount: int) -> None:
-        if attribute not in {"forca", "destreza", "carisma","cartao_escola"}:
-            raise ValueError(f"Unknown attribute: {attribute}")
-
-        current_value = getattr(self.attributes, attribute)
-        setattr(self.attributes, attribute, current_value + amount)
-
-# Funções para alterar atributos do jogador pela tabela/simplificado
-
-    def add_attribute(attribute: str, amount: int = 1) -> None:
-        player.add_attribute(attribute, amount)
-    def subtract_attribute(attribute: str, amount: int = 1) -> None:
-        player.subtract_attribute(attribute, amount)
-    def change_attribute(attribute: str, value: bool) -> None:
+    def change_attribute(self, attribute: str, value: bool) -> None:
         if attribute != "cartao_escola":
             raise ValueError(f"Unknown attribute: {attribute}")
-        setattr(player.attributes, attribute, value)
-    def change_class(player_class: Class) -> None:
-        player.change_class(player_class)
+
+        self.attributes.cartao_escola = value
 
 def tplebeu ():
     tabela = random.randint(1, 100)
     match tabela:
-        case range(1, 4):
+        case range(1, 5):
             player.add_attribute("forca", 1)
             printBonito("Ganhas +1 Strength!")
-        case range(5, 8):
+        case range(5, 9):
             player.add_attribute("destreza", 1)
             printBonito("Ganhas +1 Dexterity!")
-        case range(9, 12):
+        case range(9, 13):
             player.add_attribute("carisma", 1)
             printBonito("Ganhas +1 Charisma!")
-        case range(13, 17):
+        case range(13, 18):
             stat = random.choice(["forca", "destreza", "carisma"])
             player.add_attribute(stat, 3)
             printBonito(f"Ganhas +3 {stat.capitalize()}!")
-        case range(18, 27):
+        case range(18, 28):
             stat = random.choice(["forca", "destreza", "carisma"])
             player.subtract_attribute(stat, 2)
             printBonito(f"Perdes -2 {stat.capitalize()}!")
-        case range(28, 35):
+        case range(28, 36):
             printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
             exit()
-        case range(36, 45):
+        case range(36, 46):
             if player.location == "ruínas":
                 printBonito("Derrepente caiste num buraco para dentro de uma gruta!")
                 cenario_gruta(player)
@@ -151,53 +143,53 @@ def tplebeu ():
                 cenario_floresta(player)   
                 printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
             printBonito("Foste para ____!")
-        case range(46, 55):
+        case range(46, 56):
             player.subtract_attribute("forca", 1)
             printBonito("Perdes -1 Strength!")
-        case range(56, 65):
+        case range(56, 66):
             player.subtract_attribute("carisma", 1)
             printBonito("Perdes -1 Charisma!")
-        case range(66, 75):
+        case range(66, 76):
             player.subtract_attribute("destreza", 1)
             printBonito("Perdes -1 Dexterity!")
-        case range(76, 87):
+        case range(76, 88):
             printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
             cenario_floresta(player)
-        case range(88, 93):
+        case range(88, 94):
             player.change_attribute("cartao_escola", True)
             printBonito("Ganhas o cartão da escola")
-        case range(94, 96):
+        case range(94, 97):
             class_choice = random.choice([Goliardo, Gatuno, Gadiador])
             player.change_class(class_choice)
             printBonito(f"Tornas-te {class_choice.name}!")
-        case range(97, 100):
+        case range(97, 101):
             fim_meh()
 
 def tnormal ():
     import random
     tabela = random.randint(1, 100)
     match tabela:
-        case range(1, 7):
+        case range(1, 8):
             player.add_attribute("forca", 1)
             printBonito("Ganhas +1 Strength!")
-        case range(8, 14):
+        case range(8, 15):
             player.add_attribute("destreza", 1)
             printBonito("Ganhas +1 Dexterity!")
-        case range(15, 21):
+        case range(15, 22):
             player.add_attribute("carisma", 1)
             printBonito("Ganhas +1 Charisma!")
-        case range(22, 28):
+        case range(22, 29):
             stat = random.choice(["forca", "destreza", "carisma"])
             player.add_attribute(stat, 3)
             printBonito(f"Ganhas +3 {stat.capitalize()}!")
-        case range(29, 34):
+        case range(29, 35):
             stat = random.choice(["forca", "destreza", "carisma"])
             player.subtract_attribute(stat, 2)
             printBonito(f"Perdes -2 {stat.capitalize()}!")
-        case range(35, 40):
+        case range(35, 41):
             printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
             exit()
-        case range(41, 48):
+        case range(41, 49):
             if player.location == "ruínas":
                 printBonito("Derrepente caiste num buraco para dentro de uma gruta!")
                 cenario_gruta(player)
@@ -210,28 +202,28 @@ def tnormal ():
             else:
                 cenario_floresta(player)   
                 printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
-        case range(49, 54):
+        case range(49, 55):
             player.subtract_attribute("forca", 1)
             printBonito("Perdes -1 Strength!")
-        case range(55, 60):
+        case range(55, 61):
             player.subtract_attribute("carisma", 1)
             printBonito("Perdes -1 Charisma!")
-        case range(61, 66):
+        case range(61, 67):
             player.subtract_attribute("destreza", 1)
             printBonito("Perdes -1 Dexterity!")
-        case range(67, 78):
+        case range(67, 79):
             printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
             cenario_floresta(player)
-        case range(79, 90):
-            change_attribute("cartao_escola", True)
+        case range(79, 91):
+            player.change_attribute("cartao_escola", True)
             printBonito("Ganhas o cartão da escola")
-        case range(91, 92):
+        case range(91, 93):
             class_choice = random.choice([Goliardo, Gatuno, Gadiador])
             player.change_class(class_choice)
             printBonito(f"Tornas-te {class_choice.name}!")
-        case range(93, 98):
+        case range(93, 99):
             fim_meh()   
-        case range(99, 100):
+        case range(99, 101):
             player.change_class(Plebeu)
             printBonito("Tornas-te Plebeu!")
                
@@ -255,7 +247,7 @@ else:
 
 if player.player_class is Gatuno:
     stats_message += " E tens o cartão da escola!"
-    printBonito(stats_message)
+printBonito(stats_message)
 input('Aperte ENTER para continuar... ')
 os.system("cls" if os.name == "nt" else "clear")
 printBonito('Acordas num descampado no meio da floresta...')
@@ -379,13 +371,14 @@ def cenario_ruinas(player):
                             fim_cursed()
 
                         case "3" | "sweden":
-                                cenario_ruinas(player)
-
-                        case "3" | "sweden":
                             printBonito("Escolheste Sweden! \nComeças a ouvir e lembras-te de jogar Minecraft e a sua tranquilidade. \nComeças a deambular pela floresta e...")
                             fim_bom()
                         case _:
                             printBonito('Opção inválida, tenta novamente.')
+                            if player.player_class is Plebeu:
+                                tplebeu()
+                            else:
+                                tnormal()
                             cenario_ruinas(player)
                 case "3" | "selfie":
                     printBonito("Decidiste tirar uma selfie...")
