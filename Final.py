@@ -67,6 +67,7 @@ class Player:
     name: str
     player_class: Class
     attributes: Attributes = field(init=False)
+    location: str = "floresta"
 
     def __post_init__(self) -> None:
         self.attributes = Attributes (
@@ -76,7 +77,7 @@ class Player:
             cartao_escola=self.player_class.base_attributes.cartao_escola
         )
 
-# Função para alterar a classe do jogador (Necessária para o teu código funcionar)
+# Função para alterar a classe do jogador 
     def change_class(self, new_class: Class) -> None:
         self.player_class = new_class
         self.attributes = Attributes (
@@ -102,19 +103,137 @@ class Player:
 
 # Funções para alterar atributos do jogador pela tabela/simplificado
 
-def add_attribute(attribute: str, amount: int = 1) -> None:
-    player.add_attribute(attribute, amount)
-def subtract_attribute(attribute: str, amount: int = 1) -> None:
-    player.subtract_attribute(attribute, amount)
-def change_attribute(attribute: str, value: bool) -> None:
-    if attribute != "cartao_escola":
-        raise ValueError(f"Unknown attribute: {attribute}")
-    setattr(player.attributes, attribute, value)
+    def add_attribute(attribute: str, amount: int = 1) -> None:
+        player.add_attribute(attribute, amount)
+    def subtract_attribute(attribute: str, amount: int = 1) -> None:
+        player.subtract_attribute(attribute, amount)
+    def change_attribute(attribute: str, value: bool) -> None:
+        if attribute != "cartao_escola":
+            raise ValueError(f"Unknown attribute: {attribute}")
+        setattr(player.attributes, attribute, value)
+    def change_class(player_class: Class) -> None:
+        player.change_class(player_class)
 
-def change_atribute(attribute: str, value: bool) -> None:
-    change_attribute(attribute, value)
-def change_class(player_class: Class) -> None:
-    player.change_class(player_class)
+def tplebeu ():
+    tabela = random.randint(1, 100)
+    match tabela:
+        case range(1, 4):
+            add_attribute("forca", 1)
+            printBonito("Ganhas +1 Strength!")
+        case range(5, 8):
+            add_attribute("destreza", 1)
+            printBonito("Ganhas +1 Dexterity!")
+        case range(9, 12):
+            add_attribute("carisma", 1)
+            printBonito("Ganhas +1 Charisma!")
+        case range(13, 17):
+            stat = random.choice(["forca", "destreza", "carisma"])
+            add_attribute(stat, 3)
+            printBonito(f"Ganhas +3 {stat.capitalize()}!")
+        case range(18, 27):
+            stat = random.choice(["forca", "destreza", "carisma"])
+            subtract_attribute(stat, 2)
+            printBonito(f"Perdes -2 {stat.capitalize()}!")
+        case range(28, 35):
+            printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
+            exit()
+        case range(36, 45):
+            if player.location == "ruínas":
+                printBonito("Derrepente caiste num buraco para dentro de uma gruta!")
+                cenario_gruta(player)
+            elif player.location == "gruta":
+                printBonito("Ficas assutado com a gruta e corres!\n\nQuando dás por ti, estás no meio da floresta num local muito escuro e com uma névoa muito densa...")
+                cenario_sombras(player)
+            elif player.location == "sombras":
+                printBonito("A névoa começa a ficar cada vez mais densa e sentes-te perdido...\n\nQuando dás por ti, estás no meio das ruínas...")
+                cenario_ruinas(player)
+            else:
+                cenario_floresta(player)   
+                printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
+            printBonito("Foste para ____!")
+        case range(46, 55):
+            subtract_attribute("forca", 1)
+            printBonito("Perdes -1 Strength!")
+        case range(56, 65):
+            subtract_attribute("carisma", 1)
+            printBonito("Perdes -1 Charisma!")
+        case range(66, 75):
+            subtract_attribute("destreza", 1)
+            printBonito("Perdes -1 Dexterity!")
+        case range(76, 87):
+            printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
+            cenario_floresta(player)
+        case range(88, 93):
+            change_attribute("cartao_escola", True)
+            printBonito("Ganhas o cartão da escola")
+        case range(94, 96):
+            class_choice = random.choice([Goliardo, Gatuno, Gadiador])
+            change_class(class_choice)
+            printBonito(f"Tornas-te {class_choice.name}!")
+        case range(97, 100):
+            fim_meh()
+
+def tnormal ():
+    import random
+    tabela = random.randint(1, 100)
+    match tabela:
+        case range(1, 7):
+            add_attribute("forca", 1)
+            printBonito("Ganhas +1 Strength!")
+        case range(8, 14):
+            add_attribute("destreza", 1)
+            printBonito("Ganhas +1 Dexterity!")
+        case range(15, 21):
+            add_attribute("carisma", 1)
+            printBonito("Ganhas +1 Charisma!")
+        case range(22, 28):
+            stat = random.choice(["forca", "destreza", "carisma"])
+            add_attribute(stat, 3)
+            printBonito(f"Ganhas +3 {stat.capitalize()}!")
+        case range(29, 34):
+            stat = random.choice(["forca", "destreza", "carisma"])
+            subtract_attribute(stat, 2)
+            printBonito(f"Perdes -2 {stat.capitalize()}!")
+        case range(35, 40):
+            printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
+            exit()
+        case range(41, 48):
+            if player.location == "ruínas":
+                printBonito("Derrepente caiste num buraco para dentro de uma gruta!")
+                cenario_gruta(player)
+            elif player.location == "gruta":
+                printBonito("Ficas assutado com a gruta e corres!\n\nQuando dás por ti, estás no meio da floresta num local muito escuro e com uma névoa muito densa...")
+                cenario_sombras(player)
+            elif player.location == "sombras":
+                printBonito("A névoa começa a ficar cada vez mais densa e sentes-te perdido...\n\nQuando dás por ti, estás no meio das ruínas...")
+                cenario_ruinas(player)
+            else:
+                cenario_floresta(player)   
+                printBonito("Oh!\nEstás no meio da floresta e não sabes para onde ir... Tens de escolher um caminho!")
+        case range(49, 54):
+            subtract_attribute("forca", 1)
+            printBonito("Perdes -1 Strength!")
+        case range(55, 60):
+            subtract_attribute("carisma", 1)
+            printBonito("Perdes -1 Charisma!")
+        case range(61, 66):
+            subtract_attribute("destreza", 1)
+            printBonito("Perdes -1 Dexterity!")
+        case range(67, 78):
+            printBonito("Deixaste cair o teu, porta chaves favorito. Tens de voltar para o início...")
+            cenario_floresta(player)
+        case range(79, 90):
+            change_attribute("cartao_escola", True)
+            printBonito("Ganhas o cartão da escola")
+        case range(91, 92):
+            class_choice = random.choice([Goliardo, Gatuno, Gadiador])
+            change_class(class_choice)
+            printBonito(f"Tornas-te {class_choice.name}!")
+        case range(93, 98):
+            fim_meh()   
+        case range(99, 100):
+            change_class(Plebeu)
+            printBonito("Tornas-te Plebeu!")
                
 # Início do jogo
 
@@ -143,6 +262,7 @@ printBonito('Acordas num descampado no meio da floresta...')
 
 # Primeira Opção
 def cenario_floresta(player):
+    player.location = "floresta"
     time.sleep(1)
     printBonito('\nEncontras uma placa que aparentemente diz que a floresta divide-se em três caminhos...')
     printBonito('1 - Gruta (da escuridão e soturnidade)')
@@ -186,7 +306,7 @@ def fim_cursed():
         exit()
     else:
         printBonito("Resposta inválida. Responde SIM ou NÃO.")
-    #Fazer com que volte atrás, por agora está quebrado
+        fim_cursed()
 
 #Redox
 def bom_dia():
@@ -206,7 +326,7 @@ def bom_dia():
 
 #RUINAS
 def cenario_ruinas(player):
-
+    player.location = "ruínas"
     printBonito('\nEscolheste as ruínas...')
     printBonito('1 - Explorar as ruínas')
     printBonito('2 - Voltar para a floresta')
@@ -271,6 +391,7 @@ def cenario_ruinas(player):
 
 #GRUTA
 def cenario_gruta(player):
+    player.location = "gruta"
     printBonito("\n--- CAMINHO DA GRUTA ESCURA ---")
     printBonito("\nEntras na gruta e vês duas direções possíveis:")
     printBonito("1 - Ouves um BOMDIA!!!, e segues o som da voz")
@@ -341,6 +462,7 @@ def cenario_gruta(player):
 
 # SOMBRAS DO MAL
 def cenario_sombras(player):
+    player.location = "sombras"
     printBonito("\n--- CAMINHO DO VALE DAS SOMBRAS ---")
     printBonito(stats_message)
 
