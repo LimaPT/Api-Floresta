@@ -12,6 +12,206 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Inspecionar combate",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p='C:\\Users\\sofia\\Api-Floresta\\Final.py'; $lines=[IO.File]::ReadAllLines($p); for($i=630;$i -lt $lines.Count;$i++){if($i -ge 630){Write-Output (($i+1).ToString()+': '+$lines[$i])}}"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspecionar combate 2",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p='C:\\Users\\sofia\\Api-Floresta\\Final.py'; Get-Content $p | Select-Object -Skip 630 -First 110"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspecionar combate 3",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p=C:\\Users\\sofia\\Api-Floresta\\Final.py; Get-Content $p | Select-Object -Skip 630 -First 110"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspecionar combate 4",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Content Final.py | Select-Object -Skip 630 -First 110"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspecionar combate 5",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Content Final.py | Select-Object -Skip 585 -First 55"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir defesa em combate",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"from pathlib import Path\np=Path('Final.py')\nt=p.read_text(encoding='utf-8')\nt=t.replace('                Ataque_Spiritus(player, defesa)\\n        else:', '                Ataque_Spiritus(player, defesa)\\n                defesa = False\\n        else:', 1)\nt=t.replace('            Ataque_O_SOL(player)\\n        elif action == \"defender\":', '            Ataque_O_SOL(player, defesa)\\n            defesa = False\\n        elif action == \"defender\":', 1)\nt=t.replace('def Ataque_O_SOL(player):\\n    damage = 1', 'def Ataque_O_SOL(player, defesa=False):\\n    damage = 0 if defesa else 1', 1)\nt=t.replace('                Ataque_Baby_Zombie(player, defesa)\\n        else:', '                Ataque_Baby_Zombie(player, defesa)\\n                defesa = False\\n        else:', 1)\np.write_text(t, encoding='utf-8')\nprint('Defesa corrigida')"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir defesa em combate 2",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"from pathlib import Path\np=Path(\"Final.py\")\nt=p.read_text(encoding=\"utf-8\")\nt=t.replace(\"                Ataque_Spiritus(player, defesa)\\n        else:\", \"                Ataque_Spiritus(player, defesa)\\n                defesa = False\\n        else:\", 1)\nt=t.replace(\"            Ataque_O_SOL(player)\\n        elif action == \\\"defender\\\":\", \"            Ataque_O_SOL(player, defesa)\\n            defesa = False\\n        elif action == \\\"defender\\\":\", 1)\nt=t.replace(\"def Ataque_O_SOL(player):\\n    damage = 1\", \"def Ataque_O_SOL(player, defesa=False):\\n    damage = 0 if defesa else 1\", 1)\nt=t.replace(\"                Ataque_Baby_Zombie(player, defesa)\\n        else:\", \"                Ataque_Baby_Zombie(player, defesa)\\n                defesa = False\\n        else:\", 1)\np.write_text(t, encoding=\"utf-8\")\nprint(\"Defesa corrigida\")"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Aplicar correcoes defesa",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"p=bytes([70,105,110,97,108,46,112,121]).decode()\nls=open(p).read().splitlines()\nnl=bytes([10]).decode()\ns=bytes([32]*16+ [65,116,97,113,117,101,95,83,112,105,114,105,116,117,115,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,41]).decode()\nreset=bytes([32]*16+[100,101,102,101,115,97,32,61,32,70,97,108,115,101]).decode()\nls=[([x,reset] if x==s else [x]) for x in ls]\nls=[x for g in ls for x in g]\nb=bytes([32]*16+[65,116,97,113,117,101,95,66,97,98,121,95,90,111,109,98,105,101,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,41]).decode()\nls=[([x,reset] if x==b else [x]) for x in ls]\nls=[x for g in ls for x in g]\no=bytes([32]*12+[65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,41]).decode()\no2=bytes([32]*12+[65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,41]).decode()\nls=[([o2,reset] if x==o else [x]) for x in ls]\nls=[x for g in ls for x in g]\nfo=bytes([100,101,102,32,65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,41,58]).decode()\nfo2=bytes([100,101,102,32,65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,61,70,97,108,115,101,41,58]).decode()\nls=[(fo2 if x==fo else x) for x in ls]\nd=bytes([32]*4+[100,97,109,97,103,101,32,61,32,49]).decode()\nd2=bytes([32]*4+[100,97,109,97,103,101,32,61,32,48,32,105,102,32,100,101,102,101,115,97,32,101,108,115,101,32,49]).decode()\nls=[(d2 if x==d else x) for x in ls]\nopen(p,bytes([119]).decode()).write(nl.join(ls)+nl)\nprint(bytes([67,111,114,114,105,103,105,100,111]).decode())"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verificar defesa corrigida",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Content Final.py | Select-Object -Skip 600 -First 125"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir indentacao defesa SOL",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"p=bytes([70,105,110,97,108,46,112,121]).decode()\nt=open(p).read()\nbad=bytes([32]*12+[65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,41,10]+[32]*16+[100,101,102,101,115,97,32,61,32,70,97,108,115,101]).decode()\ngood=bytes([32]*12+[65,116,97,113,117,101,95,79,95,83,79,76,40,112,108,97,121,101,114,44,32,100,101,102,101,115,97,41,10]+[32]*12+[100,101,102,101,115,97,32,61,32,70,97,108,115,101]).decode()\nt=t.replace(bad,good)\nopen(p,bytes([119]).decode()).write(t)\nprint(bytes([79,75]).decode())"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir indentacao defesa SOL 2",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$prev=$false; Get-Content Final.py | % { if($prev){$_=$_.Substring(4); $prev=$false}; if($_ -match \"Ataque_O_SOL\"){$prev=$true}; $_ } | Set-Content Final.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir indentacao defesa SOL 3",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$prev=$false; Get-Content Final.py | % { if($prev){$_=$_.Substring(4); $prev=$false}; if($_ -like *Ataque_O_SOL*){$prev=$true}; $_ } | Set-Content Final.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir indentacao defesa SOL 4",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$prev=$false; Get-Content Final.py | % { if($prev){$_=$_.Substring(4); $prev=$false}; if($_ -match `\"Ataque_O_SOL`\"){$prev=$true}; $_ } | Set-Content Final.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Corrigir indentacao defesa SOL 5",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$l=Get-Content Final.py; $l[648]=$l[648].Substring(4); Set-Content Final.py $l"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verificar linha defesa SOL",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Content Final.py | Select-Object -Skip 644 -First 12"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Adicionar indentacao chamada SOL",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$l=Get-Content Final.py; $l[648]=[string]::Concat([char]32,[char]32,[char]32,[char]32,$l[648]); Set-Content Final.py $l"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verificar chamada defesa SOL",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Content Final.py | Select-Object -Skip 644 -First 12"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
