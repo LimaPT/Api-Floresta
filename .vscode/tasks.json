@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Corrigir syntaxe Final.py",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p='C:\\Users\\sofia\\Api-Floresta\\Final.py'; $t=[IO.File]::ReadAllText($p); $t=$t.Replace('            cartao_escola=self.player_class.base_attributes.cartao_escola\n            HP=', '            cartao_escola=self.player_class.base_attributes.cartao_escola,\n            HP='); $t=$t.Replace('            cartao_escola=new_class.base_attributes.cartao_escola\n            HP=', '            cartao_escola=new_class.base_attributes.cartao_escola,\n            HP='); $needle=\"            HP=self.player_class.base_attributes.HP`n        )`n`n    def change_class\"; $replacement=\"            HP=self.player_class.base_attributes.HP`n        )`n        self.HP = self.attributes.HP`n`n    def change_class\"; $t=$t.Replace($needle,$replacement); [IO.File]::WriteAllText($p,$t,[Text.UTF8Encoding]::new($false))"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
