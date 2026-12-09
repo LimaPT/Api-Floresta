@@ -41,6 +41,7 @@ class Attributes:
     destreza: int = 0
     carisma: int = 0
     cartao_escola: bool = field(default=False, repr=False)
+    HP: int = 0
 
 @dataclass(frozen=True)
 class Class:
@@ -49,13 +50,13 @@ class Class:
 
 # Classes de personagem 
 Gadiador = Class(name="Gladiador", 
-            base_attributes=Attributes (forca =7, carisma =4, destreza =3, cartao_escola=False))
+            base_attributes=Attributes (forca =7, carisma =4, destreza =3, cartao_escola=False, HP = 10))
 Gatuno = Class(name="Gatuno", 
-            base_attributes=Attributes (forca =3, carisma =5, destreza =7, cartao_escola=True))
+            base_attributes=Attributes (forca =3, carisma =5, destreza =7, cartao_escola=True, HP = 10))
 Goliardo = Class(name="Goliardo", 
-            base_attributes=Attributes (forca =3, carisma =7, destreza =5, cartao_escola=False))
+            base_attributes=Attributes (forca =3, carisma =7, destreza =5, cartao_escola=False, HP = 10))
 Plebeu = Class(name="Plebeu", 
-            base_attributes=Attributes (forca =1, carisma =1, destreza =1, cartao_escola=False))
+            base_attributes=Attributes (forca =1, carisma =1, destreza =1, cartao_escola=False, HP = 10))
 
 player_classes = {
     "gladiador": Gadiador,
@@ -69,14 +70,17 @@ class Player:
     player_class: Class
     attributes: Attributes = field(init=False)
     location: str = "floresta"
+    HP: int = field(init=False)
 
     def __post_init__(self) -> None:
         self.attributes = Attributes(
             forca=self.player_class.base_attributes.forca,
             destreza=self.player_class.base_attributes.destreza,
             carisma=self.player_class.base_attributes.carisma,
-            cartao_escola=self.player_class.base_attributes.cartao_escola
+            cartao_escola=self.player_class.base_attributes.cartao_escola,
+            HP=self.player_class.base_attributes.HP
         )
+        self.HP = self.attributes.HP
 
     def change_class(self, new_class: Class) -> None:
         self.player_class = new_class
@@ -84,7 +88,8 @@ class Player:
             forca=new_class.base_attributes.forca,
             destreza=new_class.base_attributes.destreza,
             carisma=new_class.base_attributes.carisma,
-            cartao_escola=new_class.base_attributes.cartao_escola
+            cartao_escola=new_class.base_attributes.cartao_escola,
+            HP=new_class.base_attributes.HP
         )
 
     def _change_attribute(self, attribute: str, amount: int) -> None:
@@ -238,6 +243,7 @@ stats_message = (
     f" Força ==== {player.attributes.forca},\n "
     f"Destreza ==== {player.attributes.destreza},\n "
     f"Carisma ==== {player.attributes.carisma}\n"
+    f"HP ==== {player.attributes.HP}\n"
 )
 
 if escolha in player_classes:
@@ -278,8 +284,10 @@ def cenario_floresta(player):
                 printBonito("Apertaste o botão e sentes uma sensação estranha... \n\nSentes que algo mudou em ti...")
                 if player.player_class is Plebeu:
                     tplebeu()
+                    printBonito(stats_message)
                 else:
                     tnormal()
+                    printBonito(stats_message)
                 cenario_floresta(player)
             elif choice in {"não", "nao", "n"}:
                 printBonito("Decidiste não apertar o botão e continuas a explorar a floresta...")
