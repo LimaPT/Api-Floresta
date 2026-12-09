@@ -307,12 +307,12 @@ def cenario_floresta(player):
 #Fins
 def fim_bom():
     printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hamburgers oferece-te um whopper.\n \nFIM BOM")
-    exit()   
+    sys.exit()
 
 def fim_meh():
     printBonito("Algo fica irritado, manda te de volta para a floresta e perdes-te!")
     printBonito("FIM MEH")
-    exit()
+    sys.exit()
 
 def fim_cursed():
     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... São os espíritos.\n \n")
@@ -321,11 +321,11 @@ def fim_cursed():
     if choicec in {"sim", "s"}:
         printBonito("Sentirás cócegas por 100 anos...")
         printBonito("FIM MAU")
-        exit()
+        sys.exit()
     elif choicec in {"não", "nao", "n"}:
         printBonito("Agora terás de fazer o VAI E VEM eternamente")
         printBonito("FIM CURSED")
-        exit()
+        sys.exit()
     else:
         printBonito("Resposta inválida. Responde SIM ou NÃO.")
         fim_cursed()
@@ -487,7 +487,7 @@ def cenario_gruta(player):
 def cenario_sombras(player):
     player.location = "sombras"
     printBonito("\n--- CAMINHO DO VALE DAS SOMBRAS ---")
-    printBonito(stats_message)
+    printBonito(mostrar_stats(player))
 
     printBonito("\nEntras no vale coberto de névoa e encontras uma encruzilhada:")
     printBonito("1 - Seguir pelo trilho principal onde a névoa parece mais baixa")
@@ -535,7 +535,7 @@ def enigmasTotilBacano(player):
             return enigmasTotilBacano(player)
     else:
         printBonito("[DEAD END] Os espíritos calam-se por completo e decidem abandonar-te na escuridão da névoa...")
-        exit()
+        sys.exit()
 
     printBonito("Acertaste 1 enigma! Mas os espíritos ainda parecem insatisfeitos...")
     printBonito("Ainda agitados, os espíritos partilham outro enigma:")
@@ -558,7 +558,7 @@ def enigmasTotilBacano(player):
             return enigmasTotilBacano(player)
     else:
         printBonito("[DEAD END] Os espíritos calam-se por completo e decidem abandonar-te na escuridão da névoa...")
-        exit()
+        sys.exit()
 
     printBonito("Woah! 2 enigmas corretos! Mas os espíritos continuam insatisfeitos.")
     printBonito("Assim, como se fosse o último (talvez porque seja), eles fazem mais um enigma:")
@@ -583,14 +583,14 @@ def enigmasTotilBacano(player):
             printBonito("[CORRETO] Os espíritos aplaudem a tua atenção e finalmente sentem-se satisfeitos!")
         else:
             printBonito("[DEAD END] O puro facto de teres de continuar a pensar sobre isto fala muito sobre ti.")
-            exit()
+            sys.exit()
     else:
         if player.attributes.carisma >= 7:
             printBonito("[CARISMA] Os espíritos riem-se de ti. Aparentemente achavam que estavas a fazer uma piada por isso deixam-te refazer os enigmas...")
             return enigmasTotilBacano(player)
         else:
             printBonito("[DEAD END] Os espíritos param de se mexer e decidem abandonar-te na névoa. Talvez desse jeito ler melhor a pergunta huh.")
-            exit()
+            sys.exit()
 
     printBonito("Conseguiste! 3 enigmas totalmente corretos! Sem enganos nenhuns!")
     printBonito("Agora, com a total confiança e admiração pela tua sabedoria, os espíritos decidem guiar-te pelo caminho nebuloso...")
