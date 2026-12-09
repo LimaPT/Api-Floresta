@@ -336,14 +336,14 @@ def bom_dia():
     printBonito("Tens que fazer uma reação ácido-redução com a professora de FQ")
     printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
     
-    resposta = inputBonito("\n> ")
+    resposta = inputBonito("\n> ").strip().lower()
     
     if resposta == "1":
-        printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Quimica A!")
+        printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Química A!")
         printBonito("Algo agradece o teu esforço e leva-te a pela floresta...\n")
         fim_bom()
     else:
-        printBonito("Erraste, foste enviado para as ruínas, para seres exorcidado...")
+        printBonito("Erraste e foste enviado para as ruínas, para seres exorcizado...")
         fim_cursed()
 
 #RUINAS
@@ -595,5 +595,146 @@ def enigmasTotilBacano(player):
     printBonito("Conseguiste! 3 enigmas totalmente corretos! Sem enganos nenhuns!")
     printBonito("Agora, com a total confiança e admiração pela tua sabedoria, os espíritos decidem guiar-te pelo caminho nebuloso...")
     fim_bom()
+
+def spiritus_fight(player):
+    printBonito("Achavas que eles eram passivos?... \n\nEles NÃO são e estão fartos de serem ignorados! \n\n")
+    printBonito("Estás agora numa batalha com os spiritus!")
+    defesa = False
+    spiritus.HP_inimigo = 100000000
+    spiritus.Paciência_inimigo = 2
+    while player.HP > 0 and spiritus.HP_inimigo > 0 and spiritus.Paciência_inimigo > 0:
+        printBonito(f"HP atual: {player.HP}")
+        action = inputBonito("Escolhe uma ação: atacar, defender, fugir\n> ").strip().lower()
+        
+        if action == "atacar":
+            damage = random.randint(1, 5) + player.attributes.forca
+            spiritus.HP_inimigo -= damage
+            printBonito(f"Atacaste e causaste {damage} de dano!")
+            Ataque_Spiritus(player, defesa)
+            defesa = False
+        elif action == "defender":
+            spiritus.Paciência_inimigo -= 1
+            defesa = True
+            printBonito("Defendeste e reduziste o dano em metade do próximo ataque!")
+        elif action == "fugir":
+            printBonito("Tentaste fugir...")
+            if random.random() < 0.2:  # 20% de chance de sucesso
+                printBonito("Conseguiste fugir com sucesso!")
+                return
+            else:
+                printBonito("Falhaste em fugir! O inimigo ataca!")
+                Ataque_Spiritus(player, defesa)
+                defesa = False
+        else:
+            printBonito("Ação inválida. Tenta novamente.")
+    if player.HP <= 0:
+        printBonito("Perdeste a batalha e morreste...")
+        exit()
+    if spiritus.Paciência_inimigo <= 0:
+        printBonito("O inimigo perdeu a paciência e decidiu ir embora...")
+        fim_bom()
+
+def O_SOL_fight(player):
+    printBonito("O teu inimigo é o O SOL! \n\nNão meteste protetor solar, pois não?! \n\nEstás agora numa batalha com o SOL!")
+    defesa = False
+    O_SOL.HP_inimigo = 100
+    while player.HP > 0 and O_SOL.HP_inimigo > 0:
+        printBonito(f"HP atual: {player.HP}")
+        action = inputBonito("Escolhe uma ação: atacar, defender, fugir\n> ").strip().lower()
+        
+        if action == "atacar":
+            damage = random.randint(1, 5) + player.attributes.forca
+            O_SOL.HP_inimigo -= damage
+            printBonito(f"Atacaste e causaste {damage} de dano!")
+            Ataque_O_SOL(player, defesa)
+            defesa = False
+        elif action == "defender":
+            defesa = True
+            printBonito("Defendeste e reduziste o dano em metade do próximo ataque!")
+        elif action == "fugir":
+            printBonito("Tentaste fugir para a sombra de uma árvore... \n Parece que foi eficaz! \n\nConseguiste fugir com sucesso!")
+            return
+        else:
+            printBonito("Ação inválida. Tenta novamente.")
+    if player.HP <= 0:
+        printBonito("Perdeste a batalha e morreste...")
+        exit()
+    elif O_SOL.HP_inimigo <= 0:
+        printBonito("MATASTE O SOL????! \n E AGORA??? \n\nO SOL expludiu e tu também! ;)")
+        exit()
+
+def Baby_Zombie_fight(player):
+    printBonito("O teu inimigo é o famoso Bebé Zombie do Minecraft! \n\nNão há criatura mais irritante à face do planeta Terra! \n\nEstás agora numa batalha com ele!")
+    defesa = False
+    Baby_Zombie.HP_inimigo = 15
+    Baby_Zombie.Paciência_inimigo = 10
+    while player.HP > 0 and Baby_Zombie.HP_inimigo > 0 and Baby_Zombie.Paciência_inimigo > 0:
+        printBonito(f"HP atual: {player.HP}")
+        action = inputBonito("Escolhe uma ação: atacar, defender, fugir\n> ").strip().lower()
+        
+        if action == "atacar":
+            damage = random.randint(1, 5) + player.attributes.forca
+            Baby_Zombie.HP_inimigo -= damage
+            printBonito(f"Atacaste e causaste {damage} de dano!")
+            Ataque_Baby_Zombie(player, defesa)
+            defesa = False
+        elif action == "defender":
+            Baby_Zombie.Paciência_inimigo -= 1
+            defesa = True
+            printBonito("Defendeste e reduziste o dano em metade do próximo ataque!")
+        elif action == "fugir":
+            printBonito("Tentaste fugir...")
+            if random.random() < 0.2:  # 20% de chance de sucesso
+                printBonito("Conseguiste fugir com sucesso!")
+                return
+            else:
+                printBonito("Falhaste em fugir! O inimigo ataca!")
+                Ataque_Baby_Zombie(player, defesa)
+                defesa = False
+        else:
+            printBonito("Ação inválida. Tenta novamente.")
+    if player.HP <= 0:
+            printBonito("Perdeste a batalha e morreste...")
+            exit()
+    elif Baby_Zombie.HP_inimigo <= 0:
+            printBonito("Conseguiste livrar estu mundo do inferno que é esta criatura! \n\nO inimigo não está cá mais para contar a história...")
+            fim_bom()
+    elif Baby_Zombie.Paciência_inimigo <= 0:
+            printBonito("O inimigo perdeu a paciência e decidiu ir embora...")
+            fim_bom()
+
+def Ataque_Spiritus(player, defesa=False):
+    if defesa:
+        damage = 2
+    else:
+        damage = 3
+    player.subtract_attribute("HP", damage)
+    printBonito(f"O inimigo causou {damage} de dano mental!")
+
+def Ataque_O_SOL(player, defesa=False):
+    damage = 0 if defesa else 1
+    player.subtract_attribute("HP", damage)
+    printBonito(f"O inimigo causou {damage} de dano por queimadura solar!")
+
+def Ataque_Baby_Zombie(player, defesa=False):
+    if defesa:
+        damage = 2
+    else:
+        damage = 5
+    player.subtract_attribute("HP", damage)
+    printBonito(f"O inimigo causou {damage} de dano ao morder-te os calcanhares!")
+class O_SOL:
+    HP_inimigo = 100
+    Ataque_inimigo = 1
+    Paciência_inimigo = 1000000000
+class spiritus:
+    HP_inimigo = 100000000
+    Ataque_inimigo = 3
+    Paciência_inimigo = 2
+class Baby_Zombie:
+    HP_inimigo = 15
+    Ataque_inimigo = 5
+    Paciência_inimigo = 10
+
 
 cenario_floresta(player)
