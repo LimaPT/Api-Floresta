@@ -129,14 +129,14 @@ def mostrar_stats(player):
         f" Força ==== {player.attributes.forca},\n "
         f"Destreza ==== {player.attributes.destreza},\n "
         f"Carisma ==== {player.attributes.carisma}\n"
-        f"HP ==== {player.attributes.HP}\n"
+        f" HP ==== {player.attributes.HP}\n"
         + ("E tens o cartão da escola!" if player.attributes.cartao_escola else "")
     )
 
 # Nomes dos stats para mostrar ao jogador
 nomes_stats = {"forca": "Força", "destreza": "Destreza", "carisma": "Carisma"}
 
-def tplebeu ():
+def tplebeu(player):
     tabela = random.randint(1, 100)
     if tabela <= 4:
         player.add_attribute("forca", 1)
@@ -157,7 +157,7 @@ def tplebeu ():
         printBonito(f"Perdes 2 {nomes_stats[stat]}!")
     elif tabela <= 35:
         printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
-        sys.exit()
+        restart()
     elif tabela <= 45:
         if player.location == "ruínas":
             printBonito("De repente caíste num buraco para dentro de uma gruta!")
@@ -191,9 +191,9 @@ def tplebeu ():
         player.change_class(class_choice)
         printBonito(f"Tornas-te {class_choice.name}!")
     else:
-        fim_meh()
+        fim_meh(player)
 
-def tnormal ():
+def tnormal(player):
     tabela = random.randint(1, 100)
     if tabela <= 7:
             player.add_attribute("forca", 1)
@@ -214,7 +214,7 @@ def tnormal ():
             printBonito(f"Perdes 2 {nomes_stats[stat]}!")
     elif tabela <= 40:
             printBonito("Aparecem os 4 cavaleiros do apocalipse e morres!")
-            sys.exit()
+            restart()
     elif tabela <= 48:
             if player.location == "ruínas":
                 printBonito("De repente caíste num buraco para dentro de uma gruta!")
@@ -248,27 +248,47 @@ def tnormal ():
             player.change_class(class_choice)
             printBonito(f"Tornas-te {class_choice.name}!")
     elif tabela <= 98:
-            fim_meh()   
+            fim_meh(player)   
     else:
             player.change_class(Plebeu)
             printBonito("Tornas-te Plebeu!")
-               
+
+class NovoJogo(Exception):
+    """Lançada para recomeçar o jogo do zero."""
+
+def curar(player, x):
+    maximo = 15 if player.player_class is Plebeu else 20
+    player.attributes.HP = min(player.attributes.HP + x, maximo)
+
+def restart():
+    while True:
+        resp = inputBonito("\nQueres jogar novamente? (SIM / NÃO)\n> ").strip().lower()
+        if resp in {"sim", "s"}:
+            os.system("cls" if os.name == "nt" else "clear")
+            raise NovoJogo
+        elif resp in {"não", "nao", "n"}:
+            printBonito("Obrigado por jogares!")
+            sys.exit()
+        else:
+            printBonito("Resposta inválida.")
+
 # Início do jogo
+def iniciar_jogo():
+    printBonito("Escolha uma classe: Gladiador, Gatuno ou Goliardo")
+    escolha = inputBonito("> ").strip().lower()
+    player_class = player_classes.get(escolha, Plebeu)
+    player = Player(name="Jogador", player_class=player_class)
 
-printBonito("Escolha uma classe: Gladiador, Gatuno ou Goliardo")
-escolha = inputBonito("> ").strip().lower()
-player_class = player_classes.get(escolha, Plebeu)
-player = Player(name="Jogador", player_class=player_class)
+    if escolha in player_classes:
+        printBonito(f"Parabéns! Tornaste-te num {player.player_class.name}!!!")
+    else:
+        printBonito("\nEscolha inválida... Tornaste-te num PLEBEU!")
 
-if escolha in player_classes:
-    printBonito(f"Parabéns! Tornaste-te num {player.player_class.name}!!!")
-else:
-    printBonito("\nEscolha inválida... Tornaste-te num PLEBEU!")
-
-printBonito(mostrar_stats(player))
-input('Aperte ENTER para continuar... ')
-os.system("cls" if os.name == "nt" else "clear")
-printBonito('Acordas num descampado no meio da floresta...')
+    printBonito(mostrar_stats(player))
+    input('Aperte ENTER para continuar... ')
+    os.system("cls" if os.name == "nt" else "clear")
+    printBonito('Acordas num descampado no meio da floresta...')
+    return player
 
 # Primeira Opção
 def cenario_floresta(player):
@@ -295,10 +315,10 @@ def cenario_floresta(player):
             if choice in {"sim", "s"}:
                 printBonito("Apertaste o botão e sentes uma sensação estranha... \n\nSentes que algo mudou em ti...")
                 if player.player_class is Plebeu:
-                    tplebeu()
+                    tplebeu(player)
                     printBonito(mostrar_stats(player))
                 else:
-                    tnormal()
+                    tnormal(player)
                     printBonito(mostrar_stats(player))
                 cenario_floresta(player)
             elif choice in {"não", "nao", "n"}:
@@ -314,41 +334,51 @@ def cenario_floresta(player):
 #Fins
 def fim_bom():
     printBonito("Um tempo depois observas algo um pouco estranho, um BURGERKING! \nParece que a floresta chegou ao fim e agora o Rei dos hambúrgueres oferece-te um whopper.\n \nFIM BOM")
-    sys.exit()
+    restart() 
 
-def fim_meh():
+def fim_meh(player):
     printBonito("Algo fica irritado, manda-te de volta para a floresta e perdes-te!")
     chance = random.randint(1, 20)
     if chance <= 5:
         printBonito("Aparentemente, a tua sorte não é grande começas a sentir a tua pele a queimar...")
         O_SOL_fight(player)
-        sys.exit()
     printBonito("FIM MEH")
-    sys.exit()
+    while True:
+        escolha = inputBonito("\nO que queres fazer? 1 - Voltar ao início da floresta (mantendo o teu personagem), 2 - Terminar aqui\n> ").strip().lower()
+        if escolha == "1":
+            os.system("cls" if os.name == "nt" else "clear")
+            printBonito("Acordas outra vez no descampado, com a sensação de já teres estado aqui...")
+            return cenario_floresta(player)
+        elif escolha == "2":
+            restart()
+        else:
+            printBonito("Opção inválida.")
 
-def fim_cursed():
+def fim_cursed(player):
     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... São os espíritos.\n \n")
     choice = inputBonito("Escolhe: 1 - Enfrentar os espíritos, 2 - Aceitar o teu destino\n> ").strip().lower()
     if choice == "1":
         printBonito("Enfrentas os espíritos e eles ficam furiosos! \n \n")
         spiritus_fight(player)
+        printBonito("Conseguiste fugir dos espíritos e voltas à floresta...")
+        cenario_floresta(player)
     elif choice == "2":
         printBonito("Sentes cócegas?? \n")
         choicec = inputBonito("Tens cócegas: SIM ou NÃO? ").strip().lower()
         if choicec in {"sim", "s"}:
             printBonito("Sentirás cócegas por 100 anos...")
             printBonito("FIM MAU")
-            sys.exit()
+            restart()
         elif choicec in {"não", "nao", "n"}:
             printBonito("Agora terás de fazer o VAI E VEM eternamente")
             printBonito("FIM CURSED")
-            sys.exit()
+            restart()
         else:
             printBonito("Resposta inválida. Responde SIM ou NÃO.")
-            fim_cursed()
+            fim_cursed(player)
     else:
         printBonito("Resposta inválida. Responde 1 ou 2.")
-        fim_cursed()
+        fim_cursed(player)
 
 #Redox
 def bom_dia():
@@ -364,7 +394,7 @@ def bom_dia():
         fim_bom()
     else:
         printBonito("Erraste e foste enviado para as ruínas, para seres exorcizado...")
-        fim_cursed()
+        fim_cursed(player)
 
 #RUINAS
 def cenario_ruinas(player):
@@ -400,11 +430,11 @@ def cenario_ruinas(player):
                                 fim_bom()
                             else:
                                 printBonito("Escolheste Poker Face! \nComeças a dançar e rapidamente percebes que não sabes o que estás a fazer!")
-                                fim_meh()
+                                fim_meh(player)
 
                         case "2" | "believer":
                             printBonito("Escolheste Believer! \nComeças a ouvir e tentas dançar, mas rapidamente lembras-te das aulas de educação física.\n \nNão és o único com essa lembrança... Algo oprime-te e ouves: \nEste é o teu fim... ")
-                            fim_cursed()
+                            fim_cursed(player)
 
                         case "3" | "sweden":
                             printBonito("Escolheste Sweden! \nComeças a ouvir e lembras-te de jogar Minecraft e a sua tranquilidade. \nComeças a deambular pela floresta e...")
@@ -412,9 +442,9 @@ def cenario_ruinas(player):
                         case _:
                             printBonito('Opção inválida, tenta novamente.')
                             if player.player_class is Plebeu:
-                                tplebeu()
+                                tplebeu(player)
                             else:
-                                tnormal()
+                                tnormal(player)
                             cenario_ruinas(player)
                 case "3" | "selfie":
                     printBonito("Decidiste tirar uma selfie...")
@@ -423,7 +453,7 @@ def cenario_ruinas(player):
                         fim_bom()
                     else:
                         printBonito("Quem és tu para tirar uma selfie com TAMANHAS entidades???? \nEles oprimem-te e ouves: \nEste é o teu fim... ")
-                        fim_cursed()
+                        fim_cursed(player)
 
                 case _:
                     printBonito('Opção inválida, tenta novamente.')
@@ -497,6 +527,7 @@ def cenario_gruta(player):
             elif acao == "4":
                 printBonito("Decidiste voltar para a floresta...\n\nNo entanto, tens uma surpresa desagradável...\n Estás preste a ser atacado!")
                 Baby_Zombie_fight(player)
+                printBonito("\nDepois do susto, voltas à floresta...")
                 cenario_floresta(player)
 
             else:
@@ -564,7 +595,7 @@ def enigmasTotilBacano(player):
             return enigmasTotilBacano(player)
     else:
         printBonito("[DEAD END] Os espíritos calam-se por completo e decidem abandonar-te na escuridão da névoa...")
-        sys.exit()
+        fim_meh(player)
 
     printBonito("Acertaste 1 enigma! Mas os espíritos ainda parecem insatisfeitos...")
     printBonito("Ainda agitados, os espíritos partilham outro enigma:")
@@ -587,7 +618,7 @@ def enigmasTotilBacano(player):
             return enigmasTotilBacano(player)
     else:
         printBonito("[DEAD END] Os espíritos calam-se por completo e decidem abandonar-te na escuridão da névoa...")
-        sys.exit()
+        fim_meh(player)
 
     printBonito("Woah! 2 enigmas corretos! Mas os espíritos continuam insatisfeitos.")
     printBonito("Assim, como se fosse o último (talvez porque seja), eles fazem mais um enigma:")
@@ -614,6 +645,7 @@ def enigmasTotilBacano(player):
             printBonito("[DEAD END] O puro facto de teres de continuar a pensar sobre isto fala muito sobre ti.")
             printBonito("Os espíritos ficam indignados...")
             spiritus_fight(player)
+            return cenario_floresta(player)
     elif player.attributes.carisma >= 7:
             printBonito("[CARISMA] Os espíritos riem-se de ti. Aparentemente achavam que estavas a fazer uma piada por isso deixam-te refazer os enigmas...")
             return enigmasTotilBacano(player)
@@ -621,6 +653,7 @@ def enigmasTotilBacano(player):
         printBonito("[DEAD END] Os espíritos param de se mexer e decidem abandonar-te. \n\nAparentemente não tens a atenção necessária para resolver enigmas...")
         printBonito("Os espíritos mandam-te para a luz! Ficas desnorteado e encadeado...\nAlgo diz de não devias estar aqui...\n")
         O_SOL_fight(player)
+        return cenario_floresta(player)
 
     printBonito("Conseguiste! 3 enigmas totalmente corretos! Sem enganos nenhuns!")
     printBonito("Agora, com a total confiança e admiração pela tua sabedoria, os espíritos decidem guiar-te pelo caminho nebuloso...")
@@ -662,20 +695,11 @@ def spiritus_fight(player):
             printBonito("Ação inválida. Tenta novamente.")
     if player.HP <= 0:
         printBonito("Perdeste a batalha e morreste...")
-        exit()
+        restart()
     if spiritus.Paciência_inimigo <= 0:
         printBonito("O inimigo perdeu a paciência e decidiu ir embora...")
         x = int(random.randint(1, 5))
-        if player.class_name == "Plebeu":
-            if player.attributes.HP + x <= 15:
-                player.add_attribute(player, "HP", x)
-            else:
-                player.change_attribute(player, "HP", 15)
-        else:
-            if player.attributes.HP + x <= 20:
-                player.add_attribute(player, "HP", x)
-            else:
-                player.change_attribute(player, "HP", 20)
+        curar(player, x)
         printBonito("Ganhaste " + str(x) + " de HP!")
         fim_bom()
 
@@ -701,26 +725,17 @@ def O_SOL_fight(player):
         elif action == "fugir":
             printBonito("Tentaste fugir para a sombra de uma árvore... \n Parece que foi eficaz! \n\nConseguiste fugir com sucesso!")
             x = int(random.randint(1, 5))
-            if player.class_name == "Plebeu":
-                if player.attributes.HP + x <= 15:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 15)
-            else:
-                if player.attributes.HP + x <= 20:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 20)
+            curar(player, x)
             printBonito("Ganhaste " + str(x) + " de HP!")
             return
         else:
             printBonito("Ação inválida. Tenta novamente.")
     if player.HP <= 0:
         printBonito("Perdeste a batalha e morreste...")
-        exit()
+        restart()
     elif O_SOL.HP_inimigo <= 0:
         printBonito("MATASTE O SOL????! \n E AGORA??? \n\nO SOL explodiu e tu também! ;)")
-        exit()
+        restart()
 
 def Baby_Zombie_fight(player):
     printBonito("O teu inimigo é o famoso Bebé Zombie do Minecraft! \n\nNão há criatura mais irritante à face do planeta Terra! \n\nEstás agora numa batalha com ele!")
@@ -757,37 +772,19 @@ def Baby_Zombie_fight(player):
             printBonito("Ação inválida. Tenta novamente.")
     if player.HP <= 0:
             printBonito("Perdeste a batalha e morreste...")
-            exit()
+            restart()
     elif Baby_Zombie.HP_inimigo <= 0:
             printBonito("Conseguiste livrar este mundo do inferno que é esta criatura! \n\nO inimigo não está cá mais para contar a história...")
             x = int(random.randint(1, 5))
-            if player.class_name == "Plebeu":
-                if player.attributes.HP + x <= 15:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 15)
-            else:
-                if player.attributes.HP + x <= 20:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 20)
+            curar(player, x)
             printBonito("Ganhaste " + str(x) + " de HP!")
-            fim_bom()
+            return
     elif Baby_Zombie.Paciência_inimigo <= 0:
             printBonito("O inimigo perdeu a paciência e decidiu ir embora...")
             x = int(random.randint(1, 5))
-            if player.class_name == "Plebeu":
-                if player.attributes.HP + x <= 15:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 15)
-            else:
-                if player.attributes.HP + x <= 20:
-                    player.add_attribute(player, "HP", x)
-                else:
-                    player.change_attribute(player, "HP", 20)
+            curar(player, x)
             printBonito("Ganhaste " + str(x) + " de HP!")
-            fim_bom()
+            return
 
 def Ataque_Spiritus(player, defesa=False):
     if defesa:
@@ -811,15 +808,18 @@ def Ataque_Baby_Zombie(player, defesa=False):
     printBonito(f"O inimigo causou {damage} de dano ao morder-te os calcanhares!")
 class O_SOL:
     HP_inimigo = 100
-    Ataque_inimigo = 1
     Paciência_inimigo = 1000000000
 class spiritus:
     HP_inimigo = 100000000
-    Ataque_inimigo = 3
     Paciência_inimigo = 5
 class Baby_Zombie:
     HP_inimigo = 15
-    Ataque_inimigo = 5
     Paciência_inimigo = 10
 
-cenario_floresta(player)
+while True:
+    try:
+        player = iniciar_jogo()
+        cenario_floresta(player)
+        break
+    except NovoJogo:
+        continue
