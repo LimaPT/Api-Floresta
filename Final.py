@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 # ===== TEXTO COM EFEITO DE DIGITAÇÃO =====
 # Escreve o texto letra a letra, com pausas maiores na pontuação
-def printBonito(text="", delay=0.04):
+def printBonito(text="", delay=0.03):
     for letra in str(text):
         print(letra, end="", flush=True)
         if letra in ".!?":
@@ -23,7 +23,7 @@ def printBonito(text="", delay=0.04):
     print()
 
 # Igual ao printBonito, mas no fim espera pela resposta do jogador
-def inputBonito(prompt="", delay=0.04):
+def inputBonito(prompt="", delay=0.03):
     for letra in str(prompt):
         print(letra, end="", flush=True)
         if letra in ".!?":
@@ -33,6 +33,14 @@ def inputBonito(prompt="", delay=0.04):
         else:
             time.sleep(delay)
     return input()
+
+# Repete a pergunta até o jogador escrever uma das opções válidas
+def escolher(pergunta, opcoes):
+    while True:
+        resposta = inputBonito(pergunta).strip().lower()
+        if resposta in opcoes:
+            return resposta
+        printBonito("Opção inválida, tenta novamente.")
 
 # ===== PERSONAGEM =====
 # Atributos de um personagem
@@ -312,13 +320,17 @@ def restart():
             printBonito("Resposta inválida.")
 
 # ===== INÍCIO =====
-# Pede a classe e o nome e cria o personagem
+# Pede o nome e a classe e cria o personagem
 def iniciar_jogo():
+    printBonito("Quem és tu? Escolhe um nome para o teu personagem:")
+    nome = ""
+    while nome == "":
+        nome = inputBonito("> ").strip()
+        if nome == "":
+            printBonito("Tens de escrever um nome.")
     printBonito("Escolhe uma classe: Gladiador, Gatuno ou Goliardo")
     escolha_classe = inputBonito("> ").strip().lower()
     player_class = player_classes.get(escolha_classe, Plebeu)
-    printBonito("Quem és tu? Escolhe um nome para o teu personagem:")
-    nome = inputBonito("> ").strip()
     player = Player(name=nome, player_class=player_class)
 
     if escolha_classe in player_classes:
@@ -337,13 +349,13 @@ def iniciar_jogo():
 def cenario_floresta(player):
     player.location = "floresta"
     time.sleep(1)
-    printBonito('\nOlhas um pouco à volta e encontras uma placa que aparentemente diz que a floresta divide-se em três caminhos...')
+    printBonito('\nAo olhar encontras uma placa que aparentemente diz que a floresta divide-se em três caminhos...')
     printBonito('1 - Gruta (da escuridão e soturnidade)')
     printBonito('2 - Sombras (assustadoras e macabras)')
     printBonito('3 - Ruínas (da perdição e do tormento)')
     printBonito('4 - Observar melhor o que te rodeia...')
 
-    caminho = inputBonito('O que fazes?\n> ').strip().lower()
+    caminho = escolher('O que fazes?\n> ', {"1", "gruta", "2", "sombras", "3", "ruínas", "ruinas", "4", "observar"})
 
     match caminho:
         case "1" | "gruta":
@@ -354,7 +366,7 @@ def cenario_floresta(player):
             cenario_ruinas(player)
         case "4" | "observar":
             printBonito("Olhas à volta e vês algo estranho... \nUm botão???\nApertas?")
-            resposta_botao = inputBonito("Escolhe: SIM ou NÃO? ").strip().lower()
+            resposta_botao = escolher("Escolhe: SIM ou NÃO? ", {"sim", "s", "não", "nao", "n"})
             if resposta_botao in {"sim", "s"}:
                 printBonito("Apertaste o botão e sentes uma sensação estranha... \n\nSentes que algo mudou em ti...")
                 if player.player_class is Plebeu:
@@ -367,12 +379,6 @@ def cenario_floresta(player):
             elif resposta_botao in {"não", "nao", "n"}:
                 printBonito("Decidiste não apertar o botão e continuas a explorar a floresta...")
                 cenario_floresta(player)
-            else:
-                printBonito("Resposta inválida. Responde SIM ou NÃO.")
-                cenario_floresta(player)
-        case _:
-            printBonito('Opção inválida, tenta novamente.')
-            cenario_floresta(player)
 
 # ===== FINAIS =====
 # Finais já descobertos. Mantém-se ao jogar novamente, até o programa ser fechado.
@@ -413,7 +419,7 @@ def fim_meh(player):
 # Encontro com os espíritos, que pode acabar em FIM MAU ou FIM CURSED
 def fim_cursed(player):
     printBonito("Sentes várias sensações estranhas e ouves vozes macabras... São os espíritos.\n \n")
-    escolha_espiritos = inputBonito("Escolhe: 1 - Enfrentar os espíritos, 2 - Aceitar o teu destino\n> ").strip().lower()
+    escolha_espiritos = escolher("Escolhe: 1 - Enfrentar os espíritos, 2 - Aceitar o teu destino\n> ", {"1", "2"})
     if escolha_espiritos == "1":
         printBonito("Enfrentas os espíritos e eles ficam furiosos! \n \n")
         spiritus_fight(player)
@@ -421,23 +427,17 @@ def fim_cursed(player):
         cenario_floresta(player)
     elif escolha_espiritos == "2":
         printBonito("Sentes cócegas?? \n")
-        resposta_cocegas = inputBonito("Tens cócegas: SIM ou NÃO? ").strip().lower()
+        resposta_cocegas = escolher("Tens cócegas: SIM ou NÃO? ", {"sim", "s", "não", "nao", "n"})
         if resposta_cocegas in {"sim", "s"}:
-            printBonito(f"Sentirás cócegas por 100 anos, {player.name}... \n \n")
+            printBonito(f"\nSentirás cócegas por 100 anos, {player.name}... \n \n")
             printBonito("FIM MAU")
             registar_final("MAU")
             restart()
         elif resposta_cocegas in {"não", "nao", "n"}:
-            printBonito("Agora terás de fazer o VAI E VEM eternamente...")
+            printBonito("\nAgora terás de fazer o VAI E VEM eternamente...")
             printBonito("FIM CURSED")
             registar_final("CURSED")
             restart()
-        else:
-            printBonito("Resposta inválida. Responde SIM ou NÃO.")
-            fim_cursed(player)
-    else:
-        printBonito("Resposta inválida. Responde 1 ou 2.")
-        fim_cursed(player)
 
 # Pergunta de Física e Química: acertar dá o FIM BOM
 def bom_dia(player):
@@ -445,7 +445,7 @@ def bom_dia(player):
     printBonito("Tens que fazer uma reação de oxidação-redução com a professora de FQ")
     printBonito("\nNa oxidação, o número de oxidação Aumenta - 1 ou Diminui - 2 ?")
 
-    resposta = inputBonito("\n> ").strip().lower()
+    resposta = escolher("\n> ", {"1", "2"})
 
     if resposta == "1":
         printBonito("Acertaste e escapaste da gruta com média de 15.4321/20 em Física e Química A!")
@@ -462,12 +462,12 @@ def cenario_ruinas(player):
     printBonito('1 - Explorar as ruínas')
     printBonito('2 - Voltar para a floresta')
 
-    escolha_ruinas = inputBonito('O que queres fazer?\n> ').strip().lower()
+    escolha_ruinas = escolher('O que queres fazer?\n> ', {"1", "explorar", "2", "voltar"})
 
     match escolha_ruinas:
         case "1" | "explorar":
             printBonito("Explorando as ruínas...")
-            escolha_acao = inputBonito("Escolhe uma ação: 1 - Sentar-se a ouvir os sons da floresta, 2 - Deixas-te levar pelo... , 3 - Decides tirar uma selfie\n> ").strip().lower()
+            escolha_acao = escolher("Escolhe uma ação: 1 - Sentar-se a ouvir os sons da floresta, 2 - Deixas-te levar pelo... , 3 - Decides tirar uma selfie\n> ", {"1", "sentar-se", "2", "deixar-se levar", "3", "selfie"})
             match escolha_acao:
                 case "1" | "sentar-se":
 
@@ -514,15 +514,8 @@ def cenario_ruinas(player):
                         printBonito("Quem és tu para tirar uma selfie com TAMANHAS entidades???? \nEles oprimem-te e ouves: \nEste é o teu fim... ")
                         fim_cursed(player)
 
-                case _:
-                    printBonito('Opção inválida, tenta novamente.')
-                    cenario_ruinas(player)
-
         case "2" | "voltar":
             cenario_floresta(player)
-        case _:
-            printBonito('Opção inválida, tenta novamente.')
-            cenario_ruinas(player)
 
 # Gruta: para passar pela Dª Glória usa-se o cartão, o carisma ou a força ou então pode fazer-se um redox
 def cenario_gruta(player):
@@ -532,14 +525,14 @@ def cenario_gruta(player):
     printBonito("1 - Ouves um BOMDIA!!!, e segues o som da voz")
     printBonito("2 - Vês a Dª Glória e apercebes-te que precisas de algo...")
 
-    escolha_gruta = inputBonito("O que decides fazer? ").strip().lower()
+    escolha_gruta = escolher("O que decides fazer? ", {"1", "2"})
 
     if escolha_gruta == "1":
         bom_dia(player)
 
     elif escolha_gruta == "2":
         printBonito("Ao chegares à Dª Glória, ela pergunta-te se tens o cartão da escola...")
-        resposta_cartao = inputBonito("Tens o cartão da escola? SIM OU NÃO? ").strip().lower()
+        resposta_cartao = escolher("Tens o cartão da escola? SIM OU NÃO? ", {"sim", "s", "não", "nao", "n"})
 
         if resposta_cartao in {"sim", "s"} and player.attributes.cartao_escola:
             printBonito("Mostraste o cartão da escola e a Dª Glória deixa-te passar...!")
@@ -547,16 +540,17 @@ def cenario_gruta(player):
 
         elif resposta_cartao in {"sim", "s", "não", "nao", "n"}:
             if resposta_cartao in {"sim", "s"}:
-                printBonito(f"Não tens o cartão da escola {player.name}.")
+                printBonito(f"Não tens o cartão da escola {player.name}... O que fazes?\n")
             else:
                 printBonito("Dizes à Dª Glória que não tens o cartão da escola. O que fazes?\n")
 
-            escolha_gloria = inputBonito(
+            escolha_gloria = escolher(
                 "1 - Fazer a reação de oxidação-redução, "
                 "2 - Usar carisma, "
                 "3 - Propor um braço de ferro, "
-                "4 - Voltar para a floresta\n> "
-            ).strip()
+                "4 - Voltar para a floresta\n> ",
+                {"1", "2", "3", "4"},
+            )
 
             if escolha_gloria == "1":
                 bom_dia(player)
@@ -584,22 +578,10 @@ def cenario_gruta(player):
                     bom_dia(player)
 
             elif escolha_gloria == "4":
-                printBonito("Decidiste voltar para a floresta...\n\nNo entanto, tens uma surpresa desagradável...\n Estás prestes a ser atacado!")
+                printBonito("Decidiste voltar para a floresta...\n\nNo entanto, tens uma surpresa desagradável...\nEstás prestes a ser atacado!")
                 Baby_Zombie_fight(player)
                 printBonito("\nDepois do susto, voltas à floresta...")
                 cenario_floresta(player)
-
-            else:
-                printBonito("Opção inválida, tenta novamente.")
-                cenario_gruta(player)
-
-        else:
-            printBonito("Resposta inválida.")
-            cenario_gruta(player)
-
-    else:
-        printBonito("Opção inválida, tenta novamente.")
-        cenario_gruta(player)
 
 # Vale das Sombras: leva aos enigmas dos espíritos
 def cenario_sombras(player):
@@ -611,7 +593,7 @@ def cenario_sombras(player):
     printBonito("1 - Seguir pelo trilho principal onde a névoa parece mais baixa")
     printBonito("2 - Cortar caminho por entre os arbustos densos e negros")
 
-    escolha_trilho = inputBonito("O que decides fazer?\n> ").strip().lower()
+    escolha_trilho = escolher("O que decides fazer?\n> ", {"1", "2"})
 
     if escolha_trilho == "1":
         printBonito("Segues caminho pela frente...")
@@ -632,9 +614,6 @@ def cenario_sombras(player):
             printBonito("Sentes-te estranhamente confiante! Ganhas +2 Carisma!")
         printBonito("Depois de andar por algum tempo por entre os arbustos, acabas por voltar ao mesmo sítio...")
         return cenario_sombras(player)
-    else:
-        printBonito("Opção inválida, tenta novamente.")
-        return cenario_sombras(player)
 
     printBonito("Um grupo de luzes coloridas aparece à tua frente e faz-te parar.\n")
     printBonito("As luzes começam a comunicar-se telepaticamente contigo e, em poucas palavras, fazem-te um enigma:\n")
@@ -648,7 +627,7 @@ def enigmasTotilBacano(player):
     printBonito("2 - Impressiona-me...?")
     printBonito("3 - Essa folha é tua ou é impressão minha...?")
 
-    resposta_impressora = inputBonito("A resposta é...\n> ").strip()
+    resposta_impressora = escolher("A resposta é...\n> ", {"1", "2", "3"})
 
     if resposta_impressora == "3":
         printBonito("[CERTO] Os espíritos começam a piscar de felicidade!")
@@ -671,7 +650,7 @@ def enigmasTotilBacano(player):
     printBonito("2 - Nada, uh... tijolos não costumam falar...")
     printBonito("3 - Sinto que... a nossa relação precisa de uma definição em concreto...")
 
-    resposta_tijolo = inputBonito("A resposta é...\n> ").strip()
+    resposta_tijolo = escolher("A resposta é...\n> ", {"1", "2", "3"})
 
     if resposta_tijolo == "1":
         printBonito("[CERTO] Os espíritos começam a piscar de felicidade!")
@@ -702,7 +681,7 @@ def enigmasTotilBacano(player):
         printBonito("1 - Como assim enterrar sobreviventes?")
         printBonito("2 - ...?")
 
-        resposta_sobreviventes = inputBonito("A resposta é...\n> ").strip()
+        resposta_sobreviventes = escolher("A resposta é...\n> ", {"1", "2"})
 
         if resposta_sobreviventes == "1":
             printBonito("[CORRETO] Os espíritos aplaudem a tua atenção e finalmente sentem-se satisfeitos!")
@@ -803,7 +782,7 @@ def O_SOL_fight(player):
             defesa = False
         elif acao_combate == "defender":
             defesa = True
-            printBonito("Defendeste e reduziste o dano em metade do próximo ataque!")
+            printBonito("Tentas proteger-te, mas do SOL não há defesa que te valha!")
             Ataque_O_SOL(player, defesa)
         elif acao_combate == "fugir":
             printBonito("Tentaste fugir para a sombra de uma árvore... \n Parece que foi eficaz! \n\nConseguiste fugir com sucesso!")
